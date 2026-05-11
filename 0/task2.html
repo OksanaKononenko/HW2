@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Градієнтна анімація</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(90deg, orange, green);
+    background-size: 200% 200%;
+    animation: wave 5s infinite alternate ease-in-out;
+  }
+
+  @keyframes wave {
+    0% {
+      background-position: 0% 50%;
+      filter: hue-rotate(0deg);
+    }
+    100% {
+      background-position: 100% 50%;
+      filter: hue-rotate(180deg);
+    }
+  }
+</style>
+</head>
+<body>
+</body>
+</html>

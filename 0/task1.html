@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Анімація руху та форми</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+
+        /* Наш анімований елемент */
+        .shape {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db;
+            
+            /* Налаштування анімації */
+            animation: moveAndTransform 10s linear infinite;
+        }
+
+        /* Ключові кадри: 10 секунд = 100% */
+        @keyframes moveAndTransform {
+            0% { 
+                /* 0с: Квадрат */
+                transform: translateX(0);
+                width: 100px;
+                height: 100px;
+                border-radius: 0%;
+            }
+            30% { 
+                /* 3с: Горизонтальний прямокутник */
+                transform: translateX(30vw);
+                width: 200px;
+                height: 80px;
+                border-radius: 0%;
+            }
+            60% { 
+                /* 6с: Коло */
+                transform: translateX(60vw);
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+            }
+            90% { 
+                /* 9с: Вертикальний прямокутник */
+                transform: translateX(90vw);
+                width: 80px;
+                height: 200px;
+                border-radius: 0%;
+            }
+            100% { 
+                /* Повернення */
+                transform: translateX(100vw);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="shape"></div>
+</body>
+</html>

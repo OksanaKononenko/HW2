@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Анімація: Рух та Форма</title>
+    <style>
+        /* Стилізація контейнера */
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            position: relative; /* Для позиціонування елемента */
+        }
+
+        /* Стилізація анімованого елемента */
+        .animated-box {
+            width: 100px;
+            height: 100px;
+            background-color: #3498db; /* Початковий колір (синій) */
+            position: absolute; /* Для вільного переміщення */
+            top: 50px;
+            left: 50px;
+            
+            /* Налаштування анімації */
+            animation-name: moveAndShape; /* Назва keyframes */
+            animation-duration: 4s;      /* Тривалість одного циклу */
+            animation-iteration-count: infinite; /* Нескінченне повторення */
+            animation-timing-function: ease-in-out; /* Плавний початок та кінець */
+        }
+
+        /* Опис ключових кадрів анімації */
+        @keyframes moveAndShape {
+            0% {
+                /* Початковий стан: квадрат, синій, ліворуч зверху */
+                transform: translate(0, 0);
+                border-radius: 0%;
+                background-color: #3498db;
+            }
+            25% {
+                /* Рух вправо, початок заокруглення */
+                transform: translate(200px, 0);
+                border-radius: 25%;
+                background-color: #f1c40f; /* Жовтий */
+            }
+            50% {
+                /* Рух вниз, повне коло, зміна кольору */
+                transform: translate(200px, 200px);
+                border-radius: 50%;
+                background-color: #e74c3c; /* Червоний */
+            }
+            75% {
+                /* Рух вліво, повернення форми */
+                transform: translate(0, 200px);
+                border-radius: 25%;
+                background-color: #2ecc71; /* Зелений */
+            }
+            100% {
+                /* Повернення у вихідну точку: квадрат, синій */
+                transform: translate(0, 0);
+                border-radius: 0%;
+                background-color: #3498db;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="animated-box"></div>
+    </div>
+
+</body>
+</html>

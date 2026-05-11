@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Інтерактивна карта квитків</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Контейнер карти */
+        .map-container {
+            position: relative;
+            width: 800px;
+            height: 500px;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background-color: #d1e3f3;
+        }
+
+        /* Стилі для точок міст */
+        .city-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #ff4757;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2;
+            /* Анімація пульсації */
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        /* Ефект пульсації через тіні */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7);
+            }
+            70% {
+                transform: scale(1.2);
+                box-shadow: 0 0 0 15px rgba(255, 71, 87, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 71, 87, 0);
+            }
+        }
+
+        /* Зупинка анімації при наведенні */
+        .city-point:hover {
+            animation-play-state: paused;
+        }
+
+        /* Вікно замовлення квитків (Tooltip) */
+        .ticket-window {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            font-size: 12px;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+            pointer-events: none;
+        }
+
+        .ticket-window button {
+            margin-top: 5px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        /* Показ вікна при наведенні на точку */
+        .city-point:hover .ticket-window {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Координати міст */
+        .kyiv { top: 24%; left: 55%; }
+        .london { top: 12%; left: 46%; }
+        .new-york { top: 26%; left: 18%; }
+        .tokyo { top: 38%; left: 85%; }
+        .paris { top: 22%; left: 48%; }
+
+    </style>
+</head>
+<body>
+
+    <div class="map-container">
+        <div class="city-point kyiv">
+            <div class="ticket-window">
+                Київ <br>
+                <button>Купити квитки</button>
+            </div>
+        </div>
+
+        <div class="city-point london">
+            <div class="ticket-window">
+                Лондон <br>
+                <button>Купити квитки</button>
+            </div>
+        </div>
+
+        <div class="city-point new-york">
+            <div class="ticket-window">
+                Нью-Йорк <br>
+                <button>Купити квитки</button>
+            </div>
+        </div>
+
+        <div class="city-point tokyo">
+            <div class="ticket-window">
+                Токіо <br>
+                <button>Купити квитки</button>
+            </div>
+        </div>
+
+        <div class="city-point paris">
+            <div class="ticket-window">
+                Париж <br>
+                <button>Купити квитки</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
